@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070B11" />
+  <title>SWI Core — Sovereign Web Governance &amp; AI Command</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-block">
+        <span class="shield-dot"></span>
+        <div>
+          <h1>SWI CORE WEB</h1>
+          <p class="subtitle">Quantum-Hybrid WebCrypto • Kelronmos Discipline</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="trialBadge" class="badge badge-ok">90 / 90 DAYS</span>
+        <button id="openExportBtn" class="icon-btn" title="Copy, Share, 1200 DPI JPG, PDF &amp; Word Export">Export</button>
+        <button id="openCommsBtn" class="icon-btn" title="Quick Call &amp; SMS">Call/SMS</button>
+        <button id="openSettingsBtn" class="icon-btn" title="Settings &amp; ZIP Merge">Settings</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- TAB 1: COMMAND -->
+      <section id="tab-command" class="tab-panel active">
+        <div class="persona-row">
+          <button id="personaJoeBtn" class="persona-card active-joe" data-persona="joe">
+            <div class="avatar avatar-joe">J</div>
+            <div>
+              <div class="persona-title">Joe <span class="tag tag-cyan">SYS-ARCH</span></div>
+              <div class="persona-sub">Systems &amp; Governance Architect</div>
+            </div>
+          </button>
+          <button id="personaAlitaBtn" class="persona-card" data-persona="alita">
+            <div class="avatar avatar-alita">A</div>
+            <div>
+              <div class="persona-title">Alita <span class="tag tag-amber">OPS-VOX</span></div>
+              <div class="persona-sub">Multimodal Voice &amp; Ops Specialist</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="engine-strip" id="engineStrip">
+          <button class="engine-chip active" data-engine="gemini"><span class="dot"></span>Gemini</button>
+          <button class="engine-chip" data-engine="openai"><span class="dot"></span>OpenAI</button>
+          <button class="engine-chip" data-engine="grok"><span class="dot"></span>Grok</button>
+          <button class="engine-chip" data-engine="claude"><span class="dot"></span>Claude</button>
+          <button class="engine-chip" data-engine="local_llama"><span class="dot"></span>Llama Local</button>
+          <button class="engine-chip" data-engine="swi_local"><span class="dot"></span>SWI Offline</button>
+          <button id="fuseAllBtn" class="secondary-btn" title="Summarize all ready AI responses into one via SWI">Fuse All AI</button>
+        </div>
+
+        <div id="chatStream" class="chat-stream"></div>
+
+        <div id="taskVerifyPanel" class="task-verify-panel hidden"></div>
+
+        <div id="voiceBanner" class="voice-banner hidden">
+          <span class="pulse-dot"></span>
+          <span id="partialTranscriptText">Listening for real-time transcription...</span>
+          <button id="stopVoiceBtn" class="btn-small">Stop</button>
+        </div>
+
+        <div id="visionAttachBar" class="attach-bar hidden">
+          <img id="attachedPreviewImg" alt="Attached frame" />
+          <span id="attachedImgMeta">Vision frame attached</span>
+          <button id="clearAttachBtn" class="btn-small">Remove</button>
+        </div>
+
+        <div class="composer-bar">
+          <button id="gotoVisionBtn" class="icon-btn" title="Live Camera">Cam</button>
+          <label class="icon-btn file-label" title="Pick Image">
+            Img
+            <input id="imageFileInput" type="file" accept="image/*" hidden />
+          </label>
+          <textarea id="promptInput" rows="1" placeholder="Ask Joe or Alita, speak, or attach vision..."></textarea>
+          <button id="micToggleBtn" class="icon-btn" title="Voice Transcription">Mic</button>
+          <button id="sendPromptBtn" class="primary-btn">Send</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: VISION -->
+      <section id="tab-vision" class="tab-panel">
+        <div class="card">
+          <h2>SWI Multimodal Vision</h2>
+          <p class="muted">Capture a live browser camera frame or upload an image for Joe &amp; Alita multimodal analysis.</p>
+          <div class="camera-box">
+            <video id="cameraVideo" autoplay playsinline muted></video>
+            <canvas id="cameraCanvas" hidden></canvas>
+          </div>
+          <div class="btn-row">
+            <button id="startCameraBtn" class="secondary-btn">Enable Camera</button>
+            <button id="captureFrameBtn" class="primary-btn">Capture Frame</button>
+            <button id="stopCameraBtn" class="secondary-btn">Stop Camera</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: TELEMETRY & BACKUPS -->
+      <section id="tab-dashboard" class="tab-panel">
+        <div class="card">
+          <h2>Active AI Processes &amp; Web Telemetry</h2>
+          <div id="engineTelemetryList" class="stack-list"></div>
+          <div id="browserTelemetryBox" class="telemetry-grid"></div>
+        </div>
+
+        <div class="card">
+          <h2>Device Memory &amp; Cloud Backup Hub</h2>
+          <p class="muted" id="dashboardTokenSummary"></p>
+          <p class="muted">Chats and memories stay stored encrypted in your browser vault. Export or upload backups anytime to Google Drive, Dropbox, or GitHub Gist.</p>
+          <div class="btn-row">
+            <button id="backupNowBtn" class="primary-btn">Local Encrypted Snapshot</button>
+            <button id="exportDriveJsonBtn" class="secondary-btn">Google Drive / Dropbox File</button>
+            <button id="exportSafZipBtn" class="secondary-btn">Export Merged ZIP</button>
+            <button id="githubGistSyncBtn" class="secondary-btn">Push GitHub Gist</button>
+          </div>
+          <div class="notice-card">
+            <strong>SWI Managed Cloud Storage • Still Under Development</strong>
+            <p class="muted">Paid SWI cloud storage plans are not live yet. Use Google Drive, Dropbox, GitHub Gist, or local encrypted snapshots in the meantime.</p>
+          </div>
+          <div id="backupLedger" class="stack-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: GOVERNANCE & QUANTUM CRYPTO -->
+      <section id="tab-governance" class="tab-panel">
+        <div class="card">
+          <h2>Web SWI Quantum-Hybrid Cryptography</h2>
+          <p class="muted">Real browser WebCrypto (ECDH P-384 + AES-256-GCM + SHA-512 hash-based OTS Merkle sealing) protecting local memory and audit proofs.</p>
+          <div id="quantumKeyStatus" class="mono-box">Initializing WebCrypto PQC-Hybrid session...</div>
+          <div class="btn-row">
+            <button id="rotateQuantumKeysBtn" class="primary-btn">Rotate Quantum Session Keys</button>
+            <button id="verifyAuditChainBtn" class="secondary-btn">Verify SHA-512 Merkle Chain</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Local Sovereign Memory Vault</h2>
+          <div class="btn-row">
+            <input id="memoryFactInput" type="text" placeholder="Add persistent memory fact for Joe &amp; Alita..." />
+            <button id="addMemoryBtn" class="primary-btn">Commit</button>
+          </div>
+          <div id="memoryList" class="stack-list"></div>
+        </div>
+
+        <div class="card">
+          <h2>Cryptographic Audit Log</h2>
+          <div id="auditLogList" class="stack-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: RECOVERY -->
+      <section id="tab-recovery" class="tab-panel">
+        <div class="card">
+          <h2>Bootloader &amp; Custom Recovery Workbench</h2>
+          <p class="muted">Verify recovery `.img` / `.zip` integrity with SHA-256 &amp; SHA-512 directly in the browser before running host fastboot commands.</p>
+          <label class="primary-btn file-btn">
+            Verify Recovery Image (.img / .zip)
+            <input id="recoveryImageInput" type="file" hidden />
+          </label>
+          <div id="recoveryHashBox" class="mono-box hidden"></div>
+        </div>
+
+        <div class="card">
+          <h2>Host Fastboot Sequence</h2>
+          <div id="fastbootList" class="stack-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: SETTINGS & ZIP MERGE -->
+      <section id="tab-settings" class="tab-panel">
+        <div class="card">
+          <h2>3-Month Trial &amp; Kelronmos Git Discipline</h2>
+          <p id="trialDetailText" class="muted"></p>
+          <div class="progress-track"><div id="trialProgressFill" class="progress-fill"></div></div>
+          <label class="field-label">Git Discipline Repository
+            <input id="gitRepoInput" type="text" value="Kelronmos/SWI-V1-Module-1-10" />
+          </label>
+          <div class="btn-row">
+            <button id="saveGitRepoBtn" class="secondary-btn">Save Git Target</button>
+            <button id="renewTrialBtn" class="primary-btn">Renew 90-Day Window</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>SWI Memory &amp; Workflow Folders</h2>
+          <p class="muted">Link a folder so SWI can read its text/JSON/CP files into local memory, index workflows, or both.</p>
+          <div class="btn-row">
+            <select id="folderPurposeSelect" aria-label="Folder purpose" style="background: var(--surface-elevated); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; min-height: 44px;">
+              <option value="BOTH">Memory + Workflow</option>
+              <option value="MEMORY">Memory Only</option>
+              <option value="WORKFLOW">Workflow Only</option>
+            </select>
+            <label class="primary-btn file-btn">
+              Add Folder
+              <input id="webFolderInput" type="file" webkitdirectory multiple hidden />
+            </label>
+          </div>
+          <div id="linkedWorkflowsSummary" class="muted"></div>
+          <div id="linkedFoldersList" class="stack-list"></div>
+        </div>
+
+        <div class="card">
+          <h2>Authorized Apps &amp; Cross-App Task Access</h2>
+          <p class="muted">Add external apps or web tools that SWI may prepare tasks for. Every app task still asks you to Allow or Deny before executing.</p>
+          <div class="toggles-row">
+            <label><input id="toggleCrossAppAccess" type="checkbox" checked /> Grant SWI Full Cross-App Task Access</label>
+          </div>
+          <div class="btn-row">
+            <input id="addWebAppNameInput" type="text" placeholder="App name (e.g., WhatsApp, Gmail, Notion)" />
+            <input id="addWebAppTargetInput" type="text" placeholder="Package ID or URL (e.g., com.whatsapp or https://...)" />
+            <button id="addWebAppBtn" class="primary-btn">Add App</button>
+          </div>
+          <div id="authorizedAppsList" class="stack-list"></div>
+        </div>
+
+        <div class="card">
+          <h2>CP Upload &amp; ZIP Update Merge</h2>
+          <p class="muted">Upload a `.cp`, `.json`, or `.zip` package to merge memories, conversations, and directives. Unsafe binaries (`.dex`, `.jar`, `.so`, `.apk`) are blocked.</p>
+          <div class="btn-row">
+            <label class="primary-btn file-btn">
+              Upload CP / ZIP
+              <input id="cpZipUploadInput" type="file" accept=".zip,.json,.cp,.txt" hidden />
+            </label>
+            <button id="exportSettingsZipBtn" class="secondary-btn">Export Merged ZIP</button>
+            <button id="rebuildAllBtn" class="secondary-btn">Rebuild All Components</button>
+          </div>
+          <div id="mergeReportBox" class="mono-box hidden"></div>
+          <div id="componentStatusList" class="stack-list"></div>
+        </div>
+
+        <div class="card">
+          <h2>Session-Scoped Engine Keys &amp; Directives</h2>
+          <p class="muted">Keys stay strictly in your browser (encrypted with WebCrypto AES-256-GCM when saved locally). Never deploy private keys publicly inside static HTML.</p>
+          <div class="form-grid">
+            <label class="field-label">Gemini API Key (optional web key)
+              <input id="webGeminiKey" type="password" placeholder="Optional for direct browser Gemini calls" />
+            </label>
+            <label class="field-label">OpenAI API Key
+              <input id="webOpenAiKey" type="password" placeholder="sk-..." />
+            </label>
+            <label class="field-label">xAI Grok API Key
+              <input id="webXaiKey" type="password" placeholder="xai-..." />
+            </label>
+            <label class="field-label">Anthropic Claude API Key
+              <input id="webClaudeKey" type="password" placeholder="sk-ant-..." />
+            </label>
+            <label class="field-label">GitHub Token
+              <input id="webGithubKey" type="password" placeholder="ghp_... / github_pat_..." />
+            </label>
+            <label class="field-label">Local Llama / Free Public Server Endpoint
+              <input id="webLocalEndpoint" type="text" value="http://127.0.0.1:11434/v1/chat/completions" />
+            </label>
+            <label class="field-label">Llama / Local Model ID
+              <input id="webLocalModel" type="text" value="llama3.2" />
+            </label>
+            <label class="field-label">Joe CP Directive Override
+              <textarea id="webJoeDirective" rows="2"></textarea>
+            </label>
+            <label class="field-label">Alita CP Directive Override
+              <textarea id="webAlitaDirective" rows="2"></textarea>
+            </label>
+          </div>
+          <div class="toggles-row">
+            <label><input id="togglePii" type="checkbox" checked /> PII Redaction</label>
+            <label><input id="toggleStrict" type="checkbox" checked /> Strict Boundary</label>
+            <label><input id="toggleAutoSpeak" type="checkbox" /> Auto-Speak TTS</label>
+          </div>
+          <button id="saveWebSettingsBtn" class="primary-btn">Save &amp; Encrypt Settings</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="command">Command</button>
+      <button class="nav-btn" data-tab="vision">Vision</button>
+      <button class="nav-btn" data-tab="dashboard">Telemetry</button>
+      <button class="nav-btn" data-tab="governance">Quantum</button>
+      <button class="nav-btn" data-tab="recovery">Recovery</button>
+    </nav>
+  </div>
+
+  <!-- Quick Call / SMS Modal -->
+  <div id="commsModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Direct Call &amp; SMS Dispatch</h3>
+      <input id="commsPhoneInput" type="tel" placeholder="+15550199" />
+      <textarea id="commsSmsInput" rows="3" placeholder="SMS message..."></textarea>
+      <div class="btn-row">
+        <a id="dialLinkBtn" class="secondary-btn" href="#">Open Dialer</a>
+        <a id="smsLinkBtn" class="primary-btn" href="#">Open SMS</a>
+        <button id="closeCommsBtn" class="secondary-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export & Share Generator Modal -->
+  <div id="exportModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Chat Copy, Share &amp; Export Generator</h3>
+      <p class="muted">Export conversation transcript as high-resolution 1200 DPI JPG, PDF, Word (.doc), or copy/share plain text.</p>
+      <div class="btn-row">
+        <button id="copyAllChatBtn" class="secondary-btn">Copy Full Chat</button>
+        <button id="shareAllChatBtn" class="secondary-btn">Share Text</button>
+      </div>
+      <div class="btn-row">
+        <button id="exportJpg1200Btn" class="primary-btn">1200 DPI JPG</button>
+        <button id="exportPdfPrintBtn" class="secondary-btn">PDF / Print</button>
+        <button id="exportWordBtn" class="secondary-btn">Word (.doc)</button>
+      </div>
+      <button id="closeExportBtn" class="secondary-btn">Close</button>
+    </div>
+  </div>
+
+  <script src="swi-quantum-crypto.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

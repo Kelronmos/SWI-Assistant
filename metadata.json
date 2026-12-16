@@ -1,0 +1,6 @@
+{
+  "name": "SWI Core",
+  "description": "SWI Android Governance Layer with Joe and Alita multi-model LLM engines, voice/vision capabilities, local memory, and system recovery tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

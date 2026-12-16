@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">SWI Core</string>
+    <string name="nav_assistant">Command</string>
+    <string name="nav_vision">Vision</string>
+    <string name="nav_dashboard">Telemetry</string>
+    <string name="nav_governance">Governance</string>
+    <string name="nav_recovery">Recovery</string>
+    <string name="cd_joe_avatar">Joe Systems Architect AI Avatar</string>
+    <string name="cd_alita_avatar">Alita Voice and Vision AI Avatar</string>
+    <string name="cd_mic_toggle">Toggle real-time voice transcription</string>
+    <string name="cd_camera_capture">Capture camera frame for vision analysis</string>
+    <string name="cd_send_message">Send message to active AI persona</string>
+    <string name="cd_stop_tts">Stop voice playback</string>
+    <string name="msg_placeholder_prompt">Ask Joe or Alita, speak, or attach vision...</string>
+</resources>
