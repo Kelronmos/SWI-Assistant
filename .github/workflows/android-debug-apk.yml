@@ -1,0 +1,132 @@
+name: SWI Android Debug APK
+
+on:
+  push:
+    branches:
+      - feature/swi-bitcoin-crypto-local
+    paths:
+      - '.github/workflows/android-debug-apk.yml'
+      - '**/*.kt'
+      - '**/*.kts'
+      - '**/*.xml'
+      - '**/*.properties'
+      - 'gradle/**'
+      - 'gradlew'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: swi-android-debug-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-debug-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK
+        run: |
+          sdkmanager --install \
+            "platforms;android-36" \
+            "platforms;android-36-ext1" \
+            "build-tools;36.0.0" \
+            "platform-tools"
+          yes | sdkmanager --licenses
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Create temporary debug signing key
+        run: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          keytool -list -keystore debug.keystore \
+            -storepass android -alias androiddebugkey
+
+      - name: Verify toolchain
+        run: |
+          java -version
+          ./gradlew --version
+          sdkmanager --list_installed
+
+      - name: Run unit tests
+        id: tests
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          mkdir -p build-evidence
+          ./gradlew --no-daemon --stacktrace testDebugUnitTest \
+            2>&1 | tee build-evidence/unit-tests.log
+
+      - name: Run lint
+        id: lint
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --stacktrace lintDebug \
+            2>&1 | tee build-evidence/lint.log
+
+      - name: Build debug APK
+        id: assemble
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --stacktrace assembleDebug \
+            2>&1 | tee build-evidence/assemble-debug.log
+
+      - name: Record evidence
+        if: always()
+        run: |
+          {
+            echo "Commit: $GITHUB_SHA"
+            echo "Branch: $GITHUB_REF_NAME"
+            echo "Tests: ${{ steps.tests.outcome }}"
+            echo "Lint: ${{ steps.lint.outcome }}"
+            echo "Assemble: ${{ steps.assemble.outcome }}"
+            find app/build/outputs/apk -type f -name '*.apk' \
+              -print 2>/dev/null || true
+          } | tee build-evidence/build-summary.txt
+
+      - name: Upload debug APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SWI-Assistant-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SWI-Assistant-build-evidence
+          path: build-evidence/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Require successful APK assembly
+        if: steps.assemble.outcome != 'success'
+        run: exit 1
