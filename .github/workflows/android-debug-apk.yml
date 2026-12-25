@@ -10,6 +10,12 @@ on:
       - '**/*.kts'
       - '**/*.xml'
       - '**/*.properties'
+      - '**/*.toml'
+      - '**/*.js'
+      - '**/*.html'
+      - '**/*.json'
+      - '**/*.css'
+      - 'app/src/main/assets/**'
       - 'gradle/**'
       - 'gradlew'
   workflow_dispatch:
@@ -65,7 +71,7 @@ jobs:
         run: |
           yes | sdkmanager --licenses
           sdkmanager --install \
-            "platforms;android-36" \
+            "platforms;android-36.1" \
             "build-tools;36.0.0" \
             "platform-tools"
 
@@ -150,6 +156,12 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-      - name: Require successful APK assembly
-        if: steps.assemble.outcome != 'success'
-        run: exit 1
+      - name: Require successful verification
+        if: always()
+        run: |
+          set -eu
+          test '${{ steps.tests.outcome }}' = 'success'
+          test '${{ steps.lint.outcome }}' = 'success'
+          test '${{ steps.assemble.outcome }}' = 'success'
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          sha256sum app/build/outputs/apk/debug/app-debug.apk
